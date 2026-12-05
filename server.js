@@ -1,4 +1,14 @@
 const express = require("express");
+const cors = require("cors");
+
+const app = express();
+
+// 暂时允许 p5.js 网页编辑器跨域访问
+app.use(cors());
+
+app.use(express.json());
+
+const express = require("express");
 
 const app = express();
 
