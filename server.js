@@ -26,7 +26,7 @@ const corsOptions = {
 
     // Replace with your actual deployed frontend domain
     const allowedOrigins = [
-      "https://your-frontend-domain.com"
+      "https://cyber-stargazer.onrender.com"
     ];
 
     if (allowedOrigins.includes(origin)) {
