@@ -62,10 +62,35 @@ app.use(cors(corsOptions));
 
 // Explicitly handle preflight requests
 
-app.options(
-  "/api/positions",
-  cors(corsOptions)
-);
+app.get("/positions", async (req, res) => {
+
+  try {
+
+    const {
+      lat,
+      lon,
+      elev,
+      datetime,
+      zone
+    } = req.query;
+
+    // 在这里沿用你原来已经成功的
+    // Solar System API 请求代码。
+
+    // 最后返回天体数据：
+    // res.json(data);
+
+  } catch (error) {
+
+    console.error(error);
+
+    res.status(500).json({
+      error: "Astronomy API request failed."
+    });
+
+  }
+
+});
 
 // Parse JSON
 
