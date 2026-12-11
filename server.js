@@ -1,8 +1,20 @@
 
 const express = require("express");
-const cors = require("cors");
+const path = require("path");
 
 const app = express();
+
+app.use(express.json());
+
+// ========================================
+// Host p5.js frontend
+// ========================================
+
+app.use(
+  express.static(
+    path.join(__dirname, "public")
+  )
+);
 
 // ========================================
 // CORS CONFIGURATION
@@ -89,6 +101,16 @@ app.get("/positions", async (req, res) => {
     });
 
   }
+
+});
+
+const PORT = process.env.PORT || 10000;
+
+app.listen(PORT, "0.0.0.0", () => {
+
+  console.log(
+    `Server running on port ${PORT}`
+  );
 
 });
 
